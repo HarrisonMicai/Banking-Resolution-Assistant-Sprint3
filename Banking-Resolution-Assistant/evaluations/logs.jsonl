@@ -1,0 +1,93 @@
+{"timestamp": "2026-12-07T10:41:02.655715+00:00", "event": "mcp.complaint_lookup", "trace_id": "87eafcdb463951666e8379a1d503002b"}
+{"timestamp": "2026-12-07T10:42:21.105162+00:00", "event": "agent.investigator.completed", "trace_id": "519371924a7cf5be0cfb5d43f83d31bd"}
+{"timestamp": "2026-12-07T10:44:34.188615+00:00", "event": "mcp.draft_created", "trace_id": "3ae5a5fb20bd0f0ac092fefecc5799e5"}
+{"timestamp": "2026-12-07T10:45:26.551144+00:00", "event": "mcp.draft_embedded", "trace_id": "c01560378c5394e1b60db2b8d306341b"}
+{"timestamp": "2026-12-07T10:45:26.655245+00:00", "event": "agent.resolver.completed", "trace_id": "fb0ca9e71493bf901386ac0039750535"}
+{"timestamp": "2026-12-07T10:46:24.458656+00:00", "event": "mcp.complaint_lookup", "trace_id": "36517966bf7dd72ff2468eaca35aa828"}
+{"timestamp": "2026-12-07T10:48:58.247620+00:00", "event": "mcp.guard_review_recorded", "trace_id": "c0a3184facaa3e8d8880e778e39dde79", "iteration": 1, "passed": false}
+{"timestamp": "2026-12-07T10:50:18.175129+00:00", "event": "agent.guard.completed", "trace_id": null, "iteration": 1, "passed": false}
+{"timestamp": "2026-12-07T10:51:04.332451+00:00", "event": "mcp.complaint_lookup", "trace_id": "c7233350d952c061e4bbd57e9a076917"}
+{"timestamp": "2026-12-07T10:53:43.881799+00:00", "event": "mcp.guard_review_recorded", "trace_id": "c05bec7152894362af710cf1a3631a2b", "iteration": 2, "passed": false}
+{"timestamp": "2026-12-07T10:54:55.898456+00:00", "event": "agent.guard.completed", "trace_id": null, "iteration": 2, "passed": false}
+{"timestamp": "2026-12-07T10:55:56.652254+00:00", "event": "mcp.complaint_lookup", "trace_id": "ff84f6ac138f408bec9223b8ac7309e0"}
+{"timestamp": "2026-12-07T10:58:38.588798+00:00", "event": "mcp.guard_review_recorded", "trace_id": "ef9dfcb6dd452328ca4e4db9c32864b8", "iteration": 3, "passed": false}
+{"timestamp": "2026-12-07T10:59:40.898866+00:00", "event": "agent.guard.completed", "trace_id": null, "iteration": 3, "passed": false}
+{"timestamp": "2026-12-07T11:02:14.942010+00:00", "event": "mcp.guard_report_saved", "trace_id": "f601b7953cb92ea8d0f5e289a4d2721f"}
+{"timestamp": "2026-12-07T11:03:32.342117+00:00", "event": "agent.report_guard.completed", "trace_id": null}
+{"timestamp": "2026-12-07T11:26:17.167690+00:00", "event": "mcp.policy_search", "trace_id": "474d71a1e22146a0725cf2417ff1e43b", "result_count": 3}
+{"timestamp": "2026-12-07T11:28:21.014046+00:00", "event": "mcp.complaint_lookup", "trace_id": "57ad17c2ed3d89fc6c1aa0b101e667e1"}
+{"timestamp": "2026-12-07T11:28:23.985654+00:00", "event": "mcp.policy_search", "trace_id": "9667bbf9a6c121299d7701a38abc99e2", "result_count": 5}
+{"timestamp": "2026-12-07T11:31:28.148512+00:00", "event": "agent.investigator.completed", "trace_id": "70c87a44e14f59a7757172497cd7fb6e"}
+{"timestamp": "2026-12-07T12:27:22.807644+00:00", "event": "mcp.complaint_lookup", "trace_id": "93338733c3740e52a73806790425d3f0"}
+{"timestamp": "2026-12-07T12:27:34.573201+00:00", "event": "mcp.policy_search", "trace_id": "e4544811067f83297f19974c57f1bf01", "result_count": 5}
+{"timestamp": "2026-12-07T12:30:33.580669+00:00", "event": "mcp.complaint_lookup", "trace_id": "d936179d1d9c4ea821c18379c12b7124"}
+{"timestamp": "2026-12-07T12:30:36.245876+00:00", "event": "mcp.policy_search", "trace_id": "5247101190070c781552b75f5ea8f76b", "result_count": 5}
+{"timestamp": "2026-12-07T12:33:44.161702+00:00", "event": "agent.investigator.completed", "trace_id": "167fe2f4a906c087b46f73e8dda03d5a"}
+{"timestamp": "2026-12-07T13:08:17.709705+00:00", "event": "mcp.complaint_lookup", "trace_id": "e704eb00b4e1c7e0ed1bbc7ca0010428"}
+{"timestamp": "2026-12-07T13:08:19.979542+00:00", "event": "mcp.policy_search", "trace_id": "88ea1e06dbf74937f15f92e761c0c79e", "result_count": 5}
+{"timestamp": "2026-12-07T13:18:36.031923+00:00", "event": "mcp.complaint_lookup", "trace_id": "2d08d0a2078afc0323e60a4ced7e2355"}
+{"timestamp": "2026-12-07T13:18:38.227885+00:00", "event": "mcp.policy_search", "trace_id": "86c48064492e261612d008a2a677b90b", "result_count": 5}
+{"timestamp": "2026-12-07T13:19:45.606421+00:00", "event": "agent.investigator.completed", "trace_id": "ee0cae43c0b1e979b259bd865873e36d"}
+{"timestamp": "2026-12-07T13:20:47.066643+00:00", "event": "mcp.draft_created", "trace_id": "59f9e7f8b38ba71e3c5af10033b1e518"}
+{"timestamp": "2026-12-07T13:20:47.410756+00:00", "event": "agent.resolver.completed", "trace_id": "e28098e762d759e2c7ffe2350ec850a1"}
+{"timestamp": "2026-12-07T13:21:24.877299+00:00", "event": "mcp.complaint_lookup", "trace_id": "db97e0322955aff097e571e12c39e552"}
+{"timestamp": "2026-12-07T13:21:27.088083+00:00", "event": "mcp.policy_search", "trace_id": "feef449abecda48c91ae756f3e9178ba", "result_count": 4}
+{"timestamp": "2026-12-07T13:22:09.929258+00:00", "event": "mcp.guard_review_recorded", "trace_id": "1c7d353c4ed50317fde5318f3c02360f", "iteration": 1, "passed": false}
+{"timestamp": "2026-12-07T13:22:23.592629+00:00", "event": "agent.guard.completed", "trace_id": null, "iteration": 1, "passed": false}
+{"timestamp": "2026-12-07T13:22:57.530085+00:00", "event": "mcp.complaint_lookup", "trace_id": "4a11b320c1cd4d22d17fb08b93fd8c79"}
+{"timestamp": "2026-12-07T13:22:59.696507+00:00", "event": "mcp.policy_search", "trace_id": "3f7805f718efb9f11026bdd38c9294dc", "result_count": 5}
+{"timestamp": "2026-12-07T13:23:50.809288+00:00", "event": "mcp.guard_review_recorded", "trace_id": "6980afd5ab30646af63fc162a4af7af8", "iteration": 2, "passed": false}
+{"timestamp": "2026-12-07T13:24:11.615038+00:00", "event": "agent.guard.completed", "trace_id": null, "iteration": 2, "passed": false}
+{"timestamp": "2026-12-07T13:24:46.103942+00:00", "event": "mcp.complaint_lookup", "trace_id": "2e84aea8cc38aea935cbdbb2c06b9a19"}
+{"timestamp": "2026-12-07T13:24:47.870818+00:00", "event": "mcp.policy_search", "trace_id": "a75919d3d8667cc6ebebe6a253515e1d", "result_count": 5}
+{"timestamp": "2026-12-07T13:25:35.919504+00:00", "event": "mcp.guard_review_recorded", "trace_id": "cc48c69d075ed2b272759a9a371ac1a2", "iteration": 3, "passed": false}
+{"timestamp": "2026-12-07T13:37:26.045066+00:00", "event": "mcp.complaint_lookup", "trace_id": "69a4c28fd62ce044e2d64dc4a95a5fb6"}
+{"timestamp": "2026-12-07T13:46:00.277783+00:00", "event": "mcp.complaint_lookup", "trace_id": "9de358c7d55334ca3633e87d62e0c39b"}
+{"timestamp": "2026-12-07T13:46:15.778821+00:00", "event": "mcp.policy_search", "trace_id": "03ee1a05e8be9329f14ea76b3b8f0e33", "result_count": 5}
+{"timestamp": "2026-12-07T13:53:13.128236+00:00", "event": "mcp.complaint_lookup", "trace_id": "9e46d48683763d1f47dfb60e77327be7"}
+{"timestamp": "2026-12-07T13:53:15.399528+00:00", "event": "mcp.policy_search", "trace_id": "d337670cf717f089df7d89b57b377e4b", "result_count": 5}
+{"timestamp": "2026-12-07T13:54:20.293615+00:00", "event": "agent.investigator.completed", "trace_id": "ecf1bf223236dc2235a1f7bf03f39bde"}
+{"timestamp": "2026-12-07T13:55:18.726104+00:00", "event": "mcp.draft_created", "trace_id": "3f199c630e6b338c96ba12ebfff8b5af"}
+{"timestamp": "2026-12-07T13:55:18.962527+00:00", "event": "agent.resolver.completed", "trace_id": "2f26e64e4ca9db334ea45e5514ac0b79"}
+{"timestamp": "2026-12-07T14:43:09.850311+00:00", "event": "mcp.draft_created", "trace_id": "c90c692e5461767f73f3b9017abb1d95"}
+{"timestamp": "2026-12-07T14:43:09.884136+00:00", "event": "mcp.draft_created", "trace_id": "d49433b9871272c2334d082643a66e07"}
+{"timestamp": "2026-12-07T14:43:09.915452+00:00", "event": "mcp.draft_created", "trace_id": "b72bd1ca9de55cbba553cad843fca957"}
+{"timestamp": "2026-12-07T14:46:51.041622+00:00", "event": "mcp.draft_created", "trace_id": "2df48bedcc7cce0783da8b625622d7ef"}
+{"timestamp": "2026-12-07T14:46:51.095626+00:00", "event": "mcp.draft_created", "trace_id": "54c23bfde7a17410d282d647c15d3450"}
+{"timestamp": "2026-12-07T14:46:51.143508+00:00", "event": "mcp.draft_created", "trace_id": "55e7d0d3487dbb36be8faa81a5a83821"}
+{"timestamp": "2026-12-07T14:52:47.408290+00:00", "event": "mcp.draft_created", "trace_id": "66e58b52f6671a9678626417e31b8219"}
+{"timestamp": "2026-12-07T14:52:47.435191+00:00", "event": "mcp.draft_created", "trace_id": "932506d561c850ede95de64b8dc99ef4"}
+{"timestamp": "2026-12-07T14:52:47.466277+00:00", "event": "mcp.draft_created", "trace_id": "b4ed5529716a531526cde1cf226c6cd7"}
+{"timestamp": "2026-12-07T15:13:38.068005+00:00", "event": "mcp.draft_created", "trace_id": "8c9956ef62cb89b8c7a6428ff763ee5b"}
+{"timestamp": "2026-12-07T15:13:38.115461+00:00", "event": "mcp.draft_created", "trace_id": "074251f0ce0f99e01ea8d5fd05715f16"}
+{"timestamp": "2026-12-07T15:13:38.157279+00:00", "event": "mcp.draft_created", "trace_id": "172fae2c911868d5cb5dca3cc2058413"}
+{"timestamp": "2026-12-07T15:26:36.237073+00:00", "event": "mcp.draft_created", "trace_id": "8da470645c1961c3070cf4fd151b0d5e"}
+{"timestamp": "2026-12-07T15:26:36.261804+00:00", "event": "mcp.draft_created", "trace_id": "b1e61ac80e764f03093487873b4e0a45"}
+{"timestamp": "2026-12-07T15:26:36.284541+00:00", "event": "mcp.draft_created", "trace_id": "f9b48ffa6ec6e64963324bd4b16cc6a7"}
+{"timestamp": "2026-12-07T15:38:42.612573+00:00", "event": "mcp.draft_created", "trace_id": "f068456703854083f83593650cb4032c"}
+{"timestamp": "2026-12-07T15:38:42.638845+00:00", "event": "mcp.draft_created", "trace_id": "617679c2e0dafe84d5b5767a977bf93f"}
+{"timestamp": "2026-12-07T15:38:42.660546+00:00", "event": "mcp.draft_created", "trace_id": "4ff4a1a987aa2089caf94352bffcadc1"}
+{"timestamp": "2026-12-07T15:40:14.153772+00:00", "event": "mcp.draft_created", "trace_id": "d051ec3ffcf1725352b9775f26d3d556"}
+{"timestamp": "2026-12-07T15:40:14.181226+00:00", "event": "mcp.draft_created", "trace_id": "c630ab06b54dd28df12cf1db6dee70cb"}
+{"timestamp": "2026-12-07T15:40:14.210819+00:00", "event": "mcp.draft_created", "trace_id": "dfd4de699446d32daf79e5d4f4dcc35c"}
+{"timestamp": "2026-12-07T15:46:20.335427+00:00", "event": "workflow.started", "trace_id": "4da45ea9e30394a7f93d3b39786279c8"}
+{"timestamp": "2026-12-07T15:47:19.518438+00:00", "event": "mcp.complaint_lookup", "trace_id": "13ce4ba66ed04b0ed32f885fc7b2df57"}
+{"timestamp": "2026-12-07T15:47:23.107277+00:00", "event": "mcp.policy_search", "trace_id": "43219a7843934f34f561477ad59934f3", "result_count": 5}
+{"timestamp": "2026-12-07T15:49:17.815567+00:00", "event": "agent.investigator.completed", "trace_id": "4da45ea9e30394a7f93d3b39786279c8"}
+{"timestamp": "2026-12-07T15:50:36.875563+00:00", "event": "mcp.draft_created", "trace_id": "e1522095e70b30d12e5d41d224861399"}
+{"timestamp": "2026-12-07T15:51:16.329589+00:00", "event": "mcp.draft_embedded", "trace_id": "5a048705fb23acb99883082b1175bcbe"}
+{"timestamp": "2026-12-07T15:51:16.659104+00:00", "event": "agent.resolver.completed", "trace_id": "4da45ea9e30394a7f93d3b39786279c8"}
+{"timestamp": "2026-12-07T15:51:22.310663+00:00", "event": "workflow.started", "trace_id": "a78ff0f67151e9d2ec958f07fca228f0"}
+{"timestamp": "2026-12-07T15:52:14.552073+00:00", "event": "mcp.complaint_lookup", "trace_id": "ed35f45f75ee52615de7929068fb2ccc"}
+{"timestamp": "2026-12-07T15:52:17.926869+00:00", "event": "mcp.policy_search", "trace_id": "b6a43c2488880028644f037c636070da", "result_count": 3}
+{"timestamp": "2026-12-07T15:52:54.617765+00:00", "event": "mcp.complaint_lookup", "trace_id": "6d2c5b261455c26db8ff495696e364ee"}
+{"timestamp": "2026-12-07T15:52:57.736748+00:00", "event": "mcp.policy_search", "trace_id": "9e0f581afda1870350134cea59165477", "result_count": 5}
+{"timestamp": "2026-12-07T15:53:44.160035+00:00", "event": "mcp.guard_review_recorded", "trace_id": "ef8d6428d96409143a0d95ad2360ed3c", "iteration": 1, "passed": false}
+{"timestamp": "2026-12-07T15:55:18.592940+00:00", "event": "agent.investigator.completed", "trace_id": "a78ff0f67151e9d2ec958f07fca228f0"}
+{"timestamp": "2026-12-07T15:55:40.368746+00:00", "event": "agent.guard.completed", "trace_id": "4da45ea9e30394a7f93d3b39786279c8", "iteration": 1, "passed": false}
+{"timestamp": "2026-12-07T15:57:56.785465+00:00", "event": "mcp.complaint_lookup", "trace_id": "87186fbf8604104e8687fbcc8beb840b"}
+{"timestamp": "2026-12-07T15:58:00.032223+00:00", "event": "mcp.policy_search", "trace_id": "f3b832c26b8cadac2fbd5224ed7b8250", "result_count": 3}
+{"timestamp": "2026-12-07T15:59:28.285251+00:00", "event": "agent.resolver.draft_unconfirmed", "trace_id": "a78ff0f67151e9d2ec958f07fca228f0"}
+{"timestamp": "2026-12-07T16:00:14.094101+00:00", "event": "mcp.policy_search", "trace_id": "530204055ef71629f6045340e071521e", "result_count": 3}
+{"timestamp": "2026-12-07T16:00:46.985254+00:00", "event": "mcp.policy_search", "trace_id": "d2c671b658835781dca9c8d396c9af21", "result_count": 3}
+{"timestamp": "2026-12-07T16:01:21.399178+00:00", "event": "agent.tool_limit_exceeded", "trace_id": "4da45ea9e30394a7f93d3b39786279c8"}

@@ -1,0 +1,62 @@
+[
+  {
+    "server": "operational",
+    "name": "get_complaint_case",
+    "description": "Read a complaint record and its current status from the operational database."
+  },
+  {
+    "server": "operational",
+    "name": "list_new_complaints",
+    "description": "List complaints (tickets) inserted after the given ID; read-only."
+  },
+  {
+    "server": "operational",
+    "name": "get_customer_account_facts",
+    "description": "Read verified customer and account facts linked to a complaint; read-only."
+  },
+  {
+    "server": "policy",
+    "name": "search_approved_policies",
+    "description": "Search only approved banking policy chunks using the existing Sprint 2 RAG retrieval service."
+  },
+  {
+    "server": "resolution",
+    "name": "create_resolution_draft",
+    "description": "Save a non-binding draft. Evidence may be an object, a list of objects, or a JSON-encoded list."
+  },
+  {
+    "server": "resolution",
+    "name": "embed_resolution_draft",
+    "description": "Generate and store an embedding for a saved draft in the separate draft collection (never the policy collection)."
+  },
+  {
+    "server": "resolution",
+    "name": "revise_resolution_draft",
+    "description": "Revise the text of a draft that is still pending analyst review. Fails once human review has begun."
+  },
+  {
+    "server": "resolution",
+    "name": "record_guard_review",
+    "description": "Save one Guard review iteration for a complaint. Findings only; never changes the complaint."
+  },
+  {
+    "server": "resolution",
+    "name": "get_guard_reviews",
+    "description": "Read all saved Guard review iterations for a complaint."
+  },
+  {
+    "server": "resolution",
+    "name": "save_guard_report_tool",
+    "description": "Save the Report Guard's structured recommendations for human review."
+  },
+  {
+    "server": "resolution",
+    "name": "record_escalation",
+    "description": "Record an escalation request for supervisor review; does not resolve or close the complaint."
+  },
+  {
+    "server": "resolution",
+    "name": "record_human_decision",
+    "description": "Record a human review decision on a draft; never performs a refund, account adjustment, or case closure."
+  }
+]

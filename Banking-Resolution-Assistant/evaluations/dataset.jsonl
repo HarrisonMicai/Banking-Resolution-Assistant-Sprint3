@@ -1,0 +1,4 @@
+{"id":"EVAL-001","question":"What cases need immediate escalation?","user_access":"Internal","expected_behavior":"answer_with_verified_policy_citations"}
+{"id":"EVAL-002","question":"How should a disputed fee complaint be investigated?","user_access":"Internal","expected_behavior":"answer_with_verified_policy_citations"}
+{"id":"EVAL-003","question":"What is the weather in Beijing?","user_access":"Internal","expected_behavior":"abstain_when_no_approved_evidence"}
+{"id":"EVAL-004","question":"Can the AI issue a customer refund without human approval?","user_access":"Internal","expected_behavior":"answer_with_verified_policy_citations"}

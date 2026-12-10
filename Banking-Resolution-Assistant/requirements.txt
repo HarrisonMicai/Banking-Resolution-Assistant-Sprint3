@@ -1,0 +1,22 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+SQLAlchemy>=2.0
+pydantic-settings>=2.0
+python-dotenv>=1.0
+python-docx>=1.1
+pandas>=2.0
+pytest>=8.0
+httpx>=0.27
+
+# Sprint 3: local agents, graph orchestration, MCP and observability
+langchain>=1.5.2
+langgraph>=1.0
+langgraph-checkpoint-sqlite>=3.0
+langchain-ollama>=1.0
+langchain-google-genai>=4.0
+langchain-mcp-adapters>=0.1.0
+mcp>=1.20
+opentelemetry-api>=1.25
+opentelemetry-sdk>=1.25
+chromadb>=0.5
+google-genai>=1.0

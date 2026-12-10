@@ -1,0 +1,12 @@
+tool_name,trigger_condition,underlying_exception_or_state,retryable,agent_status,fallback_and_control_behavior,implementation_status
+get_customer_account_facts,EC-1,Customer ID not found in SQL store,FALSE,Abstained,Halt synthesis and flag analyst review,Investigation gate implemented; IE-4 alert not implemented
+get_customer_account_facts,EC-4,Customer or fee records conflict across SQL and case sources,FALSE,Abstained,Halt synthesis and list conflicting fields,Not implemented
+get_customer_account_facts,EC-5,SQL database connection or query timeout,TRUE,Degraded,Preserve case data and request manual lookup,Not implemented
+search_approved_policies,AUTH_DENIED,Caller lacks permission for Restricted evidence,FALSE,Abstained,Block restricted evidence and audit,Restricted evidence excluded by tool; per-user authentication not implemented
+search_approved_policies,INVALID_INPUT,Empty query or top_k outside allowed range,FALSE,Abstained,Reject invalid arguments and log validation failure,Validation and logging implemented; abstention depends on final tool result
+search_approved_policies,EC-3,No approved policy documents match,FALSE,Abstained,Halt synthesis and request policy review,Investigation gate implemented
+search_approved_policies,EC-5,ChromaDB or Gemini embedding service unavailable,TRUE,Degraded,Do not fabricate citations and request manual lookup,Not enforced
+get_complaint_case,EC-2,Complaint ID does not exist,FALSE,Abstained,Do not generate a draft,Investigation gate implemented
+get_complaint_case,EC-5,Case store unavailable,TRUE,Degraded,Preserve case data and notify user,Not implemented
+ALL_TOOLS,EC-6,Unapproved closure or approval without human sign-off,FALSE,Escalation_Required,Block and audit violation,Agent tool scopes exclude closure and decision; audit not implemented
+ALL_TOOLS,MAX_STEPS_EXCEEDED,Agent attempts more than five tool calls per invocation,FALSE,Abstained,Stop workflow and request human review,Tool cap and abstention implemented; verified facts summary not implemented
