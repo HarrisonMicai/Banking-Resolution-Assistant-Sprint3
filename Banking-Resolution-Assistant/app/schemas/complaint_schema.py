@@ -28,7 +28,6 @@ class ComplaintRead(ComplaintCreate):
 
 class ComplaintStatusUpdate(BaseModel):
     new_status: ComplaintStatus
-    event_id: int
     notes: str | None = None
 
 

@@ -79,13 +79,11 @@ class ComplaintRepository:
         db: Session,
         complaint: Complaint,
         new_status: ComplaintStatus,
-        event_id: int,
         notes: str | None = None,
     ) -> Complaint:
         del db
         complaint.transition_status(
             new_status,
-            event_id=event_id,
             notes=notes,
         )
         return complaint

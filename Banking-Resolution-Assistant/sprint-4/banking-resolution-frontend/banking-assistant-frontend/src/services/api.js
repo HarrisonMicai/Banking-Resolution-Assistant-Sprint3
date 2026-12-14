@@ -43,22 +43,67 @@ export const getComplaintStatusHistory = async (complaintId) => {
 };
 
 // ================================
+// SUPERVISOR DASHBOARD
+// ================================
+
+// Retrieve complaint IDs that have been escalated
+export const getEscalatedComplaintIds = async (actorId, actorRole) => {
+  const response = await api.get(
+    '/agent/supervisor/complaint-ids',
+    {
+      headers: {
+        'X-Actor-ID': actorId,
+        'X-Actor-Role': actorRole,
+      },
+    }
+  );
+
+  return response.data.complaint_ids;
+};
+
+// ================================
 // AGENT WORKFLOW ENDPOINTS
 // ================================
 
 // Start the agent workflow
-export const startAgentWorkflow = async (workflowData) => {
-  const response = await api.post('/agent/workflows', workflowData);
+export const startAgentWorkflow = async (
+  workflowData,
+  actorId,
+  actorRole
+) => {
+  const response = await api.post(
+    '/agent/workflows',
+    workflowData,
+    {
+      headers: {
+        'X-Actor-ID': actorId,
+        'X-Actor-Role': actorRole,
+      },
+    }
+  );
+
   return response.data;
 };
 
 // Resume workflow after human review
-export const resumeAgentWorkflow = async (threadId, decision, rationale = '') => {
+export const resumeAgentWorkflow = async (
+  threadId,
+  decision,
+  rationale = '',
+  actorId,
+  actorRole
+) => {
   const response = await api.post(
-    `/agent/workflows/${threadId}/resume`,
+    `/agent/workflows/${encodeURIComponent(threadId)}/resume`,
     {
       decision,
       rationale,
+    },
+    {
+      headers: {
+        'X-Actor-ID': actorId,
+        'X-Actor-Role': actorRole,
+      },
     }
   );
 

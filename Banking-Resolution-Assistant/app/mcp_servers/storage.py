@@ -227,22 +227,33 @@ def get_draft(draft_id: str) -> dict:
     return dict(row)
 
 
+
 def revise_draft(draft_id: str, recommendation: str):
-    """Revise draft text; only allowed before any human review has begun."""
+    """Revise a draft that is pending analyst review or has been returned for revisions."""
     initialize()
+
     if not recommendation.strip():
         raise ValueError("recommendation must not be empty")
+
     with _connect() as conn:
         cur = conn.execute(
-            """UPDATE resolution_drafts SET recommendation=?
-               WHERE draft_id=? AND status='PENDING_ANALYST_REVIEW'""",
+            """UPDATE resolution_drafts
+               SET recommendation=?, status='PENDING_ANALYST_REVIEW'
+               WHERE draft_id=?
+               AND status IN ('PENDING_ANALYST_REVIEW', 'REVISION_REQUESTED')""",
             (recommendation, draft_id),
         )
+
         if cur.rowcount == 0:
             raise ValueError(
-                "Draft not found or no longer editable (human review started)"
+                "Draft not found or is not currently editable"
             )
-    return {"draft_id": draft_id, "status": "PENDING_ANALYST_REVIEW"}
+
+    return {
+        "draft_id": draft_id,
+        "status": "PENDING_ANALYST_REVIEW",
+    }
+
 
 
 def update_draft_status(draft_id: str, status: str):
@@ -270,3 +281,21 @@ def record_event(complaint_id: int, draft_id: str | None, event_type: str,
             (complaint_id, draft_id, event_type, actor_id, actor_role,
              decision, rationale, datetime.now(timezone.utc).isoformat()),
         )
+
+
+def list_escalated_complaint_ids() -> list[int]:
+    """Return every complaint that has ever been escalated for supervisor review."""
+    initialize()
+
+    with _connect() as conn:
+        rows = conn.execute(
+            """
+            SELECT DISTINCT complaint_id
+            FROM workflow_events
+            WHERE event_type = 'ESCALATION_REQUESTED'
+            ORDER BY complaint_id DESC
+            """
+        ).fetchall()
+
+    return [row["complaint_id"] for row in rows]
+

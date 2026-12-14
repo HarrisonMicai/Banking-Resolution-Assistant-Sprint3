@@ -160,7 +160,6 @@ class Complaint(Base):
     def transition_status(
         self,
         new_status: ComplaintStatus,
-        event_id: int,
         notes: Optional[str] = None
     ):
 
@@ -175,7 +174,6 @@ class Complaint(Base):
             )
 
         event = ComplaintStatusEvent(
-            event_id=event_id,
             previous_status=self.status,
             new_status=new_status,
             notes=notes

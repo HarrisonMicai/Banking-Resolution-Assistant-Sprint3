@@ -74,7 +74,6 @@ def update_complaint_status(
             db,
             complaint_id,
             status_update.new_status,
-            event_id=status_update.event_id,
             notes=status_update.notes,
         )
     except ServiceError as exc:

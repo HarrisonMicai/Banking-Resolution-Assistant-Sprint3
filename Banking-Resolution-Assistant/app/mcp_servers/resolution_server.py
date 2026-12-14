@@ -51,7 +51,7 @@ def embed_resolution_draft(draft_id: str) -> dict:
 
 
 def revise_resolution_draft(draft_id: str, recommendation: str) -> dict:
-    """Revise the text of a draft that is still pending analyst review. Fails once human review has begun."""
+    """Revise a draft pending analyst review or returned by a supervisor for revisions."""
     with tracer.start_as_current_span("mcp.revise_resolution_draft"):
         result = revise_draft(draft_id, recommendation)
         log_event("mcp.draft_revised", draft_id=draft_id)
@@ -129,7 +129,7 @@ def record_human_decision(
     if not reviewer_id.strip():
         raise ValueError("reviewer_id is required")
     with tracer.start_as_current_span("mcp.record_human_decision"):
-        status = "HUMAN_APPROVED_DRAFT" if decision == "approve" else "HUMAN_REJECTED_DRAFT"
+        status = "HUMAN_APPROVED_DRAFT" if decision == "approve" else "REVISION_REQUESTED"
         result = update_draft_status(draft_id, status)
         record_event(complaint_id, draft_id, "HUMAN_DECISION",
                      reviewer_id, reviewer_role, decision, rationale)
