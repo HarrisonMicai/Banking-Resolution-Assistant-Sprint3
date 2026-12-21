@@ -7,6 +7,27 @@ import {
 } from '../services/api';
 import '../styles/DashboardPage.css';
 
+// Priority sorting order.
+const PRIORITY_ORDER = {
+  HIGH: 1,
+  MEDIUM: 2,
+  LOW: 3,
+};
+
+// Return the appropriate CSS class for each priority.
+function getPriorityClass(priority) {
+  switch (String(priority || '').toUpperCase()) {
+    case 'HIGH':
+      return 'priority-high';
+    case 'MEDIUM':
+      return 'priority-medium';
+    case 'LOW':
+      return 'priority-low';
+    default:
+      return 'priority-unknown';
+  }
+}
+
 function DashboardPage() {
   const [complaints, setComplaints] = useState([]);
   const [role, setRole] = useState('analyst');
@@ -47,8 +68,26 @@ function DashboardPage() {
           );
         }
 
+        // Sort by priority: HIGH, MEDIUM, LOW.
+        // Unknown priorities appear last.
+        const sortedComplaints = [...visibleComplaints].sort(
+          (a, b) => {
+            const priorityA =
+              PRIORITY_ORDER[
+                String(a.priority || '').toUpperCase()
+              ] ?? 99;
+
+            const priorityB =
+              PRIORITY_ORDER[
+                String(b.priority || '').toUpperCase()
+              ] ?? 99;
+
+            return priorityA - priorityB;
+          }
+        );
+
         if (isMounted) {
-          setComplaints(visibleComplaints);
+          setComplaints(sortedComplaints);
         }
       } catch (err) {
         console.error('Error fetching complaints:', err);
@@ -73,11 +112,17 @@ function DashboardPage() {
     };
   }, [role, refreshKey]);
 
+  // Navigate to the selected complaint.
   const handleComplaintClick = (complaintId) => {
     navigate(`/complaints/${complaintId}`);
   };
 
-  // Build dashboard content outside the JSX to avoid nested ternaries.
+  // Refresh dashboard data.
+  const handleRefresh = () => {
+    setRefreshKey((current) => current + 1);
+  };
+
+  // Determine which content to display.
   let complaintContent;
 
   if (loading) {
@@ -94,7 +139,7 @@ function DashboardPage() {
 
         <button
           type="button"
-          onClick={() => setRefreshKey((current) => current + 1)}
+          onClick={handleRefresh}
         >
           Try again
         </button>
@@ -117,25 +162,43 @@ function DashboardPage() {
   } else {
     complaintContent = (
       <div className="complaint-list">
-        {complaints.map((complaint) => (
-          <button
-            type="button"
-            className="complaint-list-item"
-            key={complaint.complaint_id}
-            onClick={() =>
-              handleComplaintClick(complaint.complaint_id)
-            }
-          >
-            <span className="complaint-list-title">
-              {complaint.description ||
-                `Complaint #${complaint.complaint_id}`}
-            </span>
+        {complaints.map((complaint) => {
+          const priority = String(
+            complaint.priority || 'UNSPECIFIED'
+          ).toUpperCase();
 
-            <span className="complaint-list-arrow">
-              View details →
-            </span>
-          </button>
-        ))}
+          return (
+            <button
+              type="button"
+              className="complaint-list-item"
+              key={complaint.complaint_id}
+              onClick={() =>
+                handleComplaintClick(complaint.complaint_id)
+              }
+            >
+              {/* Priority appears first on the left. */}
+              <span
+                className={`priority-badge ${getPriorityClass(
+                  priority
+                )}`}
+              >
+                <span className="priority-dot" />
+                {priority}
+              </span>
+
+              {/* Complaint description. */}
+              <span className="complaint-list-title">
+                {complaint.description ||
+                  `Complaint #${complaint.complaint_id}`}
+              </span>
+
+              {/* Navigation indicator on the right. */}
+              <span className="complaint-list-arrow">
+                View details →
+              </span>
+            </button>
+          );
+        })}
       </div>
     );
   }
@@ -145,7 +208,9 @@ function DashboardPage() {
       {/* Dashboard Heading */}
       <section className="dashboard-heading">
         <div>
-          <p className="dashboard-eyebrow">CASE MANAGEMENT</p>
+          <p className="dashboard-eyebrow">
+            CASE MANAGEMENT
+          </p>
 
           <h1>Complaint Dashboard</h1>
 
@@ -157,7 +222,7 @@ function DashboardPage() {
         <button
           type="button"
           className="dashboard-refresh"
-          onClick={() => setRefreshKey((current) => current + 1)}
+          onClick={handleRefresh}
           disabled={loading}
         >
           Refresh

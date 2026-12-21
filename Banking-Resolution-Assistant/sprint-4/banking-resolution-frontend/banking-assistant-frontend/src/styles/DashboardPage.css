@@ -151,10 +151,16 @@
   flex-direction: column;
 }
 
+/* =========================================
+   COMPLAINT ROW LAYOUT
+   Priority LEFT, description CENTER,
+   View details RIGHT
+========================================= */
+
 .complaint-list-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 20px;
   width: 100%;
   padding: 19px 24px;
@@ -176,20 +182,106 @@
   background: #f6f9ff;
 }
 
+/* =========================================
+   PRIORITY BADGES
+========================================= */
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 105px;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.priority-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* HIGH - RED */
+
+.priority-high {
+  color: #a8323a;
+  background-color: #fdebed;
+}
+
+.priority-high .priority-dot {
+  background-color: #d94850;
+}
+
+/* MEDIUM - YELLOW */
+
+.priority-medium {
+  color: #926600;
+  background-color: #fff5d9;
+}
+
+.priority-medium .priority-dot {
+  background-color: #e3ad27;
+}
+
+/* LOW - GREEN */
+
+.priority-low {
+  color: #23734b;
+  background-color: #e2f5eb;
+}
+
+.priority-low .priority-dot {
+  background-color: #35a66b;
+}
+
+/* UNKNOWN PRIORITY - GRAY */
+
+.priority-unknown {
+  color: #667085;
+  background-color: #edf0f4;
+}
+
+.priority-unknown .priority-dot {
+  background-color: #98a2b3;
+}
+
+/* =========================================
+   COMPLAINT DESCRIPTION
+========================================= */
+
 .complaint-list-title {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
+  color: #26364d;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
   text-overflow: ellipsis;
 }
 
+/* =========================================
+   VIEW DETAILS
+========================================= */
+
 .complaint-list-arrow {
   flex-shrink: 0;
+  margin-left: auto;
   color: #3268b2;
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
 }
+
+/* =========================================
+   LOADING AND EMPTY STATES
+========================================= */
 
 .dashboard-message,
 .dashboard-empty {
@@ -266,6 +358,10 @@
   }
 }
 
+/* =========================================
+   RESPONSIVE DISPLAY
+========================================= */
+
 @media (max-width: 650px) {
   .dashboard-page {
     padding: 24px 16px;
@@ -297,8 +393,26 @@
   }
 
   .complaint-list-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .complaint-list-title {
+    flex: 1;
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 400px) {
+  .complaint-list-item {
     align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
+  }
+
+  .complaint-list-title {
+    flex-basis: calc(100% - 120px);
+  }
+
+  .complaint-list-arrow {
+    margin-left: auto;
   }
 }
