@@ -13,8 +13,14 @@ from google.genai import types
 # --------------------------------------------------
 
 BASE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE_DIR.parents[1]
 
-load_dotenv(BASE_DIR / ".env", override=True)
+load_dotenv(PROJECT_ROOT / ".env", override=True)
+
+print(
+    "GOOGLE_API_KEY loaded:",
+    bool(os.getenv("GOOGLE_API_KEY"))
+)
 
 CHROMA_DIR = BASE_DIR / "data" / "chroma_db"
 COLLECTION_NAME = "banking_complaints"
@@ -105,26 +111,62 @@ class RetrievalService:
 
         return words - stop_words
 
+    
     def _rerank(self, query: str, results: list[dict]) -> list[dict]:
-        """Rerank retrieved chunks using deterministic keyword overlap."""
+        """Rerank policy chunks using query coverage and metadata relevance."""
 
         query_words = self._tokenize(query)
 
+        if not query_words:
+            return results
+
         for result in results:
-            document_words = self._tokenize(result["text"])
+            metadata = result.get("metadata") or {}
 
-            overlap = query_words.intersection(document_words)
-            union = query_words.union(document_words)
+            # Search the policy title and section separately.
+            title_words = self._tokenize(
+                metadata.get("title", "")
+            )
 
-            # Jaccard similarity: overlap divided by total unique terms.
+            section_words = self._tokenize(
+                metadata.get("section_title", "")
+            )
+
+            document_words = self._tokenize(
+                result.get("text", "")
+            )
+
+            # Calculate how much of the query appears in each field.
+            title_match = len(query_words & title_words) / len(query_words)
+            section_match = len(query_words & section_words) / len(query_words)
+            document_match = len(query_words & document_words) / len(query_words)
+
+            # Give metadata greater importance than long document excerpts.
+            metadata_score = (
+                (title_match * 0.50)
+                + (section_match * 0.30)
+                + (document_match * 0.20)
+            )
+
+            semantic_score = max(
+                0.0,
+                min(1.0, float(result.get("original_score") or 0.0))
+            )
+
+            # Combine semantic relevance and keyword coverage.
             rerank_score = (
-                len(overlap) / len(union) if union else 0.0
+                (semantic_score * 0.60)
+                + (metadata_score * 0.40)
             )
 
             result["rerank_score"] = rerank_score
-            result["keyword_overlap"] = len(overlap)
+            result["keyword_overlap"] = len(
+                query_words & document_words
+            )
+            result["title_match"] = title_match
+            result["section_match"] = section_match
+            result["document_match"] = document_match
 
-        # Higher keyword overlap first; original similarity breaks ties.
         results.sort(
             key=lambda item: (
                 item["rerank_score"],
@@ -137,6 +179,7 @@ class RetrievalService:
             result["rerank_rank"] = rank
 
         return results
+
 
 
 
@@ -253,7 +296,7 @@ def export_retrieval_samples():
     for case in test_cases:
         results = service.retrieve(
             query=case["query"],
-            top_k=5,
+            top_k=15,
             rerank=True,
             **case["filters"]
         )
@@ -294,14 +337,14 @@ if __name__ == "__main__":
 if __name__ == "__main__":
     service = RetrievalService()
 
-    question = "What cases need immediate escalation?"
+    question = "How should a disputed fee be investigated?"
 
     print("\nBASELINE RETRIEVAL")
     print("=" * 60)
 
     baseline = service.retrieve(
         query=question,
-        top_k=5
+        top_k=15
     )
 
     for rank, result in enumerate(baseline, start=1):
@@ -315,7 +358,7 @@ if __name__ == "__main__":
 
     reranked = service.retrieve(
         query=question,
-        top_k=5,
+        top_k=15,
         rerank=True
     )
 
@@ -360,7 +403,7 @@ if __name__ == "__main__":
 
         results = service.retrieve(
             query=question,
-            top_k=5,
+            top_k=15,
             **test["filters"]
         )
 

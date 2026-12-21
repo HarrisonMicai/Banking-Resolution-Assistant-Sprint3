@@ -103,7 +103,6 @@ class ComplaintService:
         db: Session,
         complaint_id: int,
         new_status: ComplaintStatus,
-        event_id: int,
         notes: str | None = None,
     ) -> Complaint:
         complaint = self.get_complaint(db, complaint_id)
@@ -112,7 +111,6 @@ class ComplaintService:
                 db,
                 complaint,
                 new_status,
-                event_id,
                 notes,
             )
         except ValueError as exc:

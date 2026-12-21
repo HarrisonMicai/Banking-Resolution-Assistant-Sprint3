@@ -1,0 +1,110 @@
+
+:root {
+  --primary: #172554;
+  --primary-hover: #194584;
+  --accent: #2457a7;
+
+  --background: #f4f6fa;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+
+  --border: #e1e7f0;
+  --border-light: #e8edf4;
+
+  --text-primary: #202938;
+  --text-secondary: #64748b;
+  --text-muted: #8491a5;
+
+  --success: #168451;
+  --warning: #e7a329;
+  --danger: #dc3545;
+  --info: #2457a7;
+
+  --card-radius: 12px;
+  --card-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Global reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background-color: #f4f6fa;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #f4f6fa;
+  color: #202938;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Main application */
+.App {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f4f6fa;
+  color: #202938;
+  text-align: left;
+}
+
+/* Prevent child elements from expanding beyond their containers */
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Consistent links */
+a {
+  color: #2457a7;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #194584;
+}
+
+/* Consistent focus visibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #4778c7;
+  outline-offset: 2px;
+}
+
+/* Shared card appearance */
+.content-card {
+  min-width: 0;
+  border: 1px solid #e1e7f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Responsive overflow protection */
+#root,
+.App {
+  overflow-x: hidden;
+}
